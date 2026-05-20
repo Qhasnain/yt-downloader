@@ -96,7 +96,7 @@ export async function GET(request) {
   } catch (error) {
     console.error('Error during download:', error);
     return NextResponse.json(
-      { error: 'Failed to process download' },
+      { error: error.message || 'Failed to process download' },
       { status: 500 }
     );
   }

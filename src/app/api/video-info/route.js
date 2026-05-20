@@ -79,7 +79,7 @@ export async function GET(request) {
   } catch (error) {
     console.error('Error fetching video info:', error);
     return NextResponse.json(
-      { error: 'Failed to fetch video information' },
+      { error: error.message || 'Failed to fetch video information' },
       { status: 500 }
     );
   }
